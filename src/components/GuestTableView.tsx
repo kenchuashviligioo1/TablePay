@@ -19,8 +19,7 @@ export default function GuestTableView({ tableId }: { tableId: string }) {
   const { t } = useI18n();
   const table = useTable(tableId);
   const n = Number(tableId.split("-")[1]);
-  const [name, setName] = useState(localStorage.getItem("tp:name") || "");
-  const [draft, setDraft] = useState("");
+  const name = "სტუმარი " + SID.slice(0, 3).toUpperCase(); // anonymous, no sign-in step: scan and pay
   const [mode, setMode] = useState<"items" | "equal">("items");
   const [sel, setSel] = useState<string[]>([]);
   const [people, setPeople] = useState(3);
@@ -57,23 +56,6 @@ export default function GuestTableView({ tableId }: { tableId: string }) {
           <div className="pulse-ring"><Radio size={26} strokeWidth={1.5} /></div>
           <h2 style={{ margin: "14px 0 0", fontWeight: 600 }}>{t("empty", { n })}</h2>
           <p className="mut">{t("emptySub")}</p>
-        </div>
-      </div>
-    );
-
-  if (!name)
-    return (
-      <div className="guest">
-        <div className="row between"><span className="mut sm">{table.restaurantName}</span><LangToggle /></div>
-        <h2 style={{ margin: "40px 0 16px", fontWeight: 600 }}>{t("who")}</h2>
-        <div className="row wrap" style={{ gap: 8 }}>
-          {["გიორგი", "ლიზი", "ნინი"].map((g) => (
-            <button key={g} className="pill big" onClick={() => { localStorage.setItem("tp:name", g); setName(g); }}><Avatar name={g} />{g}</button>
-          ))}
-        </div>
-        <div className="row" style={{ gap: 8, marginTop: 16 }}>
-          <input className="input" placeholder={t("yourName")} value={draft} onChange={(e) => setDraft(e.target.value)} />
-          <button className="btn primary" disabled={!draft.trim()} onClick={() => { localStorage.setItem("tp:name", draft.trim()); setName(draft.trim()); }}>{t("join")}</button>
         </div>
       </div>
     );
